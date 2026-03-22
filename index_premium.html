@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTI_GRAVITY // SKILLS_VAULT</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style_premium.css">
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <div class="logo">
+                SKILLS<span>_VAULT</span>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.55rem; color: var(--accent-primary); margin-top: 4px;">
+                STATUS: RUNNING_
+            </div>
+        </div>
+
+        <nav class="nav-section">
+            <h3 class="nav-title">Navegação //</h3>
+            <ul class="nav-list" id="category-list">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-category="all">
+                        <i class="fa-solid fa-terminal"></i> [ ALL ]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="core">
+                        <i class="fa-solid fa-brain"></i> [ CORE ]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="frontend">
+                        <i class="fa-solid fa-cube"></i> [ FRONT ]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="backend">
+                        <i class="fa-solid fa-microchip"></i> [ BACK ]
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-category="tools">
+                        <i class="fa-solid fa-screwdriver-wrench"></i> [ TOOL ]
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div style="margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--border-tech);">
+            <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-mute);">
+                USR: MURILO_CRUISE<br>
+                LOC: SCRATCH/VAULT
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="header">
+            <h1 class="title-tech">MODULE//<span>SEARCH</span></h1>
+            
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <input type="text" id="search" class="search-input" placeholder=">_ DIGITE TERMO DE BUSCA...">
+                <button class="btn-tech" id="btn-open-form">+ NEW_SKILL</button>
+            </div>
+        </header>
+
+        <!-- SKILLS GRID -->
+        <div class="skills-grid" id="skills-grid">
+            <!-- Renderizado dinamicamente -->
+        </div>
+    </main>
+
+    <!-- MODAL: DETALHES -->
+    <div class="modal-overlay" id="modal-details">
+        <div class="modal">
+            <div class="modal-header">
+                <div>[ SKILL_PROFILE ]</div>
+                <button class="modal-close" id="close-details">X</button>
+            </div>
+            <div class="modal-content">
+                <h2 id="detail-title" style="font-family: var(--font-display); color: var(--accent-primary); margin-bottom: 0.5rem;"></h2>
+                <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-secondary); margin-bottom: 1.5rem;" id="detail-category"></div>
+                
+                <p id="detail-desc" style="font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1.5rem; line-height: 1.6;"></p>
+                
+                <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-primary); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                    <span>>_ CODE_SNIPPET / INSTRUCTIONS:</span>
+                </div>
+                <pre><code id="detail-code"></code></pre>
+
+                <!-- Novos Campos -->
+                <div id="prompt-section" style="margin-top: 1.5rem; display: none;">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-primary); margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span>>_ PROMPT:</span>
+                        <button id="copy-prompt-btn" class="view-btn" style="font-size: 0.65rem;">[_COPY]</button>
+                    </div>
+                    <pre style="color: var(--accent-secondary);"><code id="detail-prompt"></code></pre>
+                </div>
+
+                <div id="repo-section" style="margin-top: 1.5rem; display: none;">
+                    <a id="detail-repo" href="#" target="_blank" class="btn-tech" style="display: inline-block; text-decoration: none; text-align: center; width: 100%;">_GOTO_REPOSITORY <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+                
+                <!-- Novo Campo de Arquivo -->
+                <div id="file-section" style="margin-top: 1.5rem; display: none;">
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-primary); margin-bottom: 0.5rem;">
+                        >_ ATTACHED_PACKAGE:
+                    </div>
+                    <button id="detail-download" class="btn-tech" style="width: 100%; background: linear-gradient(135deg, #FF5E00, #FFB300); color: black;">_DOWNLOAD_PACKAGE <i class="fa-solid fa-download"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADICIONAR -->
+    <div class="modal-overlay" id="modal-form">
+        <div class="modal">
+            <div class="modal-header">
+                <div>[ ADD_MODULE ]</div>
+                <button class="modal-close" id="close-form">X</button>
+            </div>
+            <div class="modal-content">
+                <form id="skill-form">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">TITULO//</label>
+                        <input type="text" id="titulo" required class="search-input" style="width: 100%;" placeholder="NOME DO MÓDULO">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">DESCRIÇÃO//</label>
+                        <textarea id="descricao" required class="search-input" style="width: 100%; resize: vertical; min-height: 80px;" placeholder="DESCRITIVO DA HABILIDADE"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">CATEGORIA//</label>
+                        <select id="categoria" required class="search-input" style="width: 100%; background: var(--bg-panel);">
+                            <option value="core">CORE</option>
+                            <option value="frontend">FRONTEND</option>
+                            <option value="backend">BACKEND</option>
+                            <option value="tools">TOOLS</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">TAGS (VÍRGULA)//</label>
+                        <input type="text" id="tags" class="search-input" style="width: 100%;" placeholder="tag1, tag2">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">PROMPT//</label>
+                        <textarea id="form-prompt" class="search-input" style="width: 100%; font-family: var(--font-mono); min-height: 80px;" placeholder="PROMPT DO AGENTE"></textarea>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">REPO_URL//</label>
+                        <input type="url" id="form-repo" class="search-input" style="width: 100%;" placeholder="https://github.com/...">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">FILE_PACKAGE (.ZIP)//</label>
+                        <input type="file" id="form-file" class="search-input" style="width: 100%; padding: 0.5rem;" accept=".zip,.rar,.tar,.gz">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-primary);">SNIPPET_CODE//</label>
+                        <textarea id="codigo" class="search-input" style="width: 100%; font-family: var(--font-mono); min-height: 100px;" placeholder="INSTRUÇÃO OU CÓDIGO"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button type="button" class="btn-tech" style="background: transparent; color: var(--text-dim); border: 1px solid var(--border-tech);" id="cancel-form">_CANCEL</button>
+                        <button type="submit" class="btn-tech">_SAVE_MODULE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script type="module" src="/script_premium.js"></script>
+</body>
+</html>
